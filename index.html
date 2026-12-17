@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Trinity Community Center technology and audio-visual projects: what's underway, what's planned, why it matters, and how gifts make it possible.">
+<title>Trinity Community Center: Technology &amp; AV Projects</title>
+<style>
+  :root {
+    --paper: #faf8f3;
+    --card: #f2eee4;
+    --ink: #2b2a26;
+    --muted: #5f5b51;
+    --hairline: #d8d2c4;
+    --accent: #2f5d46;
+    --accent-dark: #24483a;
+    --accent-tint: #e7efe9;
+    --amber-tint: #f7ecd6;
+    --amber-ink: #6a4d13;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+    text-wrap: pretty;
+  }
+
+  /* ---------- Shared ---------- */
+
+  .wrap {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  a { color: var(--accent-dark); text-underline-offset: 2px; }
+  a:hover { color: var(--ink); }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    z-index: 10;
+  }
+  .skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+  h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: 1.55rem;
+    margin: 3rem 0 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 3px double var(--hairline);
+  }
+  h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+
+  .lede {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin: 0.75rem 0 0;
+  }
+
+  .placeholder {
+    display: inline-block;
+    background: var(--amber-tint);
+    color: var(--amber-ink);
+    border: 1px dashed var(--amber-ink);
+    border-radius: 4px;
+    padding: 0.05rem 0.45rem;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.85em;
+    white-space: nowrap;
+  }
+
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin: 0.6rem 0 0.75rem;
+    font-size: 0.95rem;
+  }
+  .status-row .label {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+  }
+  .status-row .value { font-weight: bold; }
+
+  .status-dot {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 0.35em;
+    vertical-align: baseline;
+  }
+  .status-awaiting .status-dot { background: #b07a14; }
+
+  .gift-box {
+    background: var(--accent-tint);
+    border-left: 4px solid var(--accent);
+    padding: 0.85rem 1.1rem;
+    margin: 1rem 0 0;
+  }
+  .gift-box h4 {
+    margin: 0 0 0.35rem;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+  }
+  .gift-box p { margin: 0; }
+
+  figure.photo-slot { margin: 1.25rem 0 0; }
+  .photo-box {
+    border: 2px dashed var(--hairline);
+    border-radius: 6px;
+    background: var(--card);
+    min-height: 7.5rem;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  figure.photo-slot figcaption {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    text-align: center;
+  }
+
+  /* ---------- Header ---------- */
+
+  header.site {
+    background: var(--accent);
+    color: #fff;
+    padding: 2.75rem 0 2.5rem;
+  }
+  header.site .kicker {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #cfe0d6;
+    margin: 0 0 0.5rem;
+  }
+  header.site h1 {
+    font-size: clamp(1.75rem, 5vw, 2.6rem);
+    margin: 0;
+  }
+  header.site .lede { color: #e8f0ea; max-width: 40rem; }
+  header.site .updated {
+    margin: 1.5rem 0 0;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.8rem;
+    color: #cfe0d6;
+  }
+
+  /* ---------- Contents ---------- */
+
+  nav.contents {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.9rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  nav.contents h2 {
+    border: 0;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  nav.contents ul { margin: 0; padding: 0 0 0 1.2rem; }
+  nav.contents li { margin: 0.25rem 0; }
+
+  /* ---------- Sections ---------- */
+
+  section { padding-bottom: 0.5rem; }
+
+  .underway {
+    background: var(--accent-tint);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0 0;
+  }
+  .underway h3 { margin-top: 0; }
+  .underway p:last-child { margin-bottom: 0; }
+
+  .cost-cap-note {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .estimate-note {
+    font-size: 0.85em;
+    font-weight: normal;
+    color: var(--muted);
+    font-family: Verdana, Arial, sans-serif;
+  }
+
+  article.project {
+    margin: 2.5rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
+  }
+  article.project .proj-number {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin: 0 0 0.2rem;
+  }
+  article.project h3 { font-size: 1.45rem; }
+  article.project.future .proj-number { color: var(--muted); }
+  article.project.future h3::after {
+    content: " (a future project)";
+    font-size: 0.75em;
+    font-weight: normal;
+    color: var(--muted);
+  }
+
+  .faq-note { font-style: italic; }
+
+  footer.site {
+    margin-top: 3rem;
+    border-top: 3px double var(--hairline);
+    padding: 1.5rem 0 3rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Print ---------- */
+
+  @media print {
+    @page { margin: 0.75in 0.75in 0.9in; }
+    body {
+      background: #fff;
+      font-size: 12pt;
+      color: #000;
+    }
+    .skip-link, nav.contents { display: none; }
+    header.site {
+      background: #fff;
+      color: #000;
+      border-bottom: 2pt solid #000;
+      padding: 0 0 0.75rem;
+    }
+    header.site .kicker, header.site .updated { color: #444; }
+    header.site .lede { color: #333; }
+    .placeholder {
+      background: #fff;
+      border: 1pt dashed #666;
+      color: #000;
+    }
+    h2 { break-before: page; margin-top: 0; }
+    .no-break, .gift-box, .status-row, figure.photo-slot { break-inside: avoid; }
+    article.project {
+      break-before: page;
+      border-top: 0;
+      padding-top: 0;
+    }
+    .gift-box { background: #fff; border-left: 3pt solid #000; }
+    .photo-box {
+      border: 1.5pt dashed #999;
+      background: #fff;
+      color: #555;
+      min-height: 3.5in;
+    }
+    a { color: #000; text-decoration: none; }
+    footer.site { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <p class="kicker">Trinity Community Center</p>
+    <h1>Trinity Community Center: Technology and Audio-Visual Projects</h1>
+    <p class="lede">An overview of the technology and audio-visual work under way and planned for our building &mdash; what each project is, why it matters to our church and our neighbors, and how you can help make it happen.</p>
+    <p class="updated">Maintained by the Center&rsquo;s volunteer technology manager &middot; Last updated: December 17, 2026</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="contents" aria-label="Page contents">
+    <h2>On this page</h2>
+    <ul>
+      <li><a href="#why">Why this matters</a></li>
+      <li><a href="#underway">Already under way ($0)</a></li>
+      <li><a href="#projects">The projects, in priority order</a></li>
+      <li><a href="#funding">Funding &amp; how to give</a></li>
+      <li><a href="#contact">Questions &amp; contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<main id="main">
+
+<div class="wrap">
+
+  <section id="why">
+    <h2>Why this matters</h2>
+    <p>When people gather at Trinity Community Center, they need to hear speakers, follow presentations and stay connected. These projects support worship, volunteer work and community events.</p>
+    <p>Our target for most of the work is the dedication planned for <strong>mid-January 2027</strong>, followed by the annual congregational meeting.</p>
+    <p>The Property Use Committee approved <strong>Projects 1&ndash;5, subject to funding</strong>. Projects 6 and 7 are ideas for future planning, not part of this request.</p>
+  </section>
+
+  <section id="underway">
+    <h2>Already under way &mdash; at no cost</h2>
+    <div class="underway no-break">
+      <h3>Secure, separate networks &mdash; and a friendlier guest Wi-Fi</h3>
+      <div class="status-row">
+        <span><span class="label">Status</span><span class="value"><span class="status-dot" aria-hidden="true"></span>Approved &mdash; in progress</span></span>
+        <span><span class="label">Estimated cost</span><span class="value">$0 &mdash; volunteer labor</span></span>
+      </div>
+      <p>Volunteers are reorganizing the network to better protect building services while keeping guest Wi-Fi easy to use.</p>
+      <p>Guests will also soon see a simple welcome page with terms of use when they join the guest Wi-Fi &mdash; a friendly &ldquo;hello&rdquo; that also states, plainly, the rules that keep the network safe for everyone.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>The projects, in priority order</h2>
+    <p>The committee set the following priorities. Gifts can fund the approved work in stages.</p>
+    <p class="cost-cap-note">All cost figures on this page are estimates, based on typical current U.S. retail prices as of November 2026; final costs may vary.</p>
+
+    <!-- 1 -->
+    <article class="project" id="p1">
+      <p class="proj-number">Project 1</p>
+      <h3>Sound and presentation improvements</h3>
+      <div class="status-row">
+        <span><span class="label">Status</span><span class="value status-awaiting"><span class="status-dot" aria-hidden="true"></span>Approved &mdash; awaiting funding</span></span>
+        <span><span class="label">Estimated cost</span><span class="value">Estimated $3,100&ndash;$3,900 <span class="estimate-note">(as of November 2026; final costs may vary)</span></span></span>
+      </div>
+      <p><strong>What it is.</strong> Upgrade the sound and presentation equipment used for meetings, music and video.</p>
+      <p><strong>Why it matters.</strong> Volunteers need controls they can use confidently when switching between a speaker, a recording and a presentation.</p>
+      <div class="gift-box no-break">
+        <h4>What your gift makes possible</h4>
+        <p>Clearer speech and music at the dedication and future events.</p>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="project" id="p2">
+      <p class="proj-number">Project 2</p>
+      <h3>Worship technology renewal</h3>
+      <div class="status-row">
+        <span><span class="label">Status</span><span class="value status-awaiting"><span class="status-dot" aria-hidden="true"></span>Approved &mdash; awaiting funding</span></span>
+        <span><span class="label">Estimated cost</span><span class="value">Estimated $600&ndash;$770 <span class="estimate-note">(as of November 2026; final costs may vary)</span></span></span>
+      </div>
+      <p><strong>What it is.</strong> Replace aging equipment used to present hymns and slides and record services.</p>
+      <p><strong>Why it matters.</strong> Volunteers could check what the congregation sees during worship. The upgrade would also support future livestreaming.</p>
+      <div class="gift-box no-break">
+        <h4>What your gift makes possible</h4>
+      <p>More reliable services and a way to share worship with members who cannot be here in person.</p>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="project" id="p3">
+      <p class="proj-number">Project 3</p>
+      <h3>Community safety and privacy</h3>
+      <div class="status-row">
+        <span><span class="label">Status</span><span class="value status-awaiting"><span class="status-dot" aria-hidden="true"></span>Approved &mdash; awaiting funding</span></span>
+        <span><span class="label">Estimated cost</span><span class="value">Estimated $2,400&ndash;$3,300 <span class="estimate-note">(as of November 2026; final costs may vary)</span></span></span>
+      </div>
+      <p><strong>What it is.</strong> A proposed camera system to help the Center review reported incidents. Volunteers will install it using donated tools.</p>
+      <p><strong>Why it matters.</strong> A written policy would give visitors and volunteers clear expectations about privacy.</p>
+      <p><strong>Proposed &mdash; pending council adoption:</strong> The council would appoint reviewers. Requests would go through the elders, and every viewing would be logged. The policy also covers retention and disclosure.</p>
+      <div class="gift-box no-break">
+        <h4>What your gift makes possible</h4>
+      <p>A way to investigate reported incidents while respecting visitors&rsquo; privacy.</p>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="project" id="p4">
+      <p class="proj-number">Project 4</p>
+      <h3>Protecting shared equipment</h3>
+      <div class="status-row">
+        <span><span class="label">Status</span><span class="value status-awaiting"><span class="status-dot" aria-hidden="true"></span>Approved &mdash; awaiting funding</span></span>
+        <span><span class="label">Estimated cost</span><span class="value">Estimated $1,024&ndash;$1,524 <span class="estimate-note">(as of December 2026; final costs may vary)</span></span></span>
+      </div>
+      <p><strong>What it is.</strong> Improve protection for shared technology. Volunteers are donating labor and supplies.</p>
+      <p><strong>Why it matters.</strong> Protecting shared equipment helps prevent interruptions during meetings and events.</p>
+      <section id="pilot" aria-labelledby="pilot-title">
+        <h4 id="pilot-title">Volunteer pilot</h4>
+        <p>Volunteers will test the proposed procedures on a small scale before the committee considers a broader project. Optional five-year coverage costs $59 and is not included in the estimate.</p>
+        <p>The proposed oversight policy still requires council adoption.</p>
+      </section>
+      <div class="gift-box no-break">
+        <h4>What your gift makes possible</h4>
+      <p>More dependable connections and a chance to learn from a small pilot before expanding.</p>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="project" id="p5">
+      <p class="proj-number">Project 5</p>
+      <h3>Wi-Fi refresh</h3>
+      <div class="status-row">
+        <span><span class="label">Status</span><span class="value status-awaiting"><span class="status-dot" aria-hidden="true"></span>Approved &mdash; awaiting funding</span></span>
+        <span><span class="label">Estimated cost</span><span class="value">Estimated $2,200&ndash;$2,400 <span class="estimate-note">(as of November 2026; final costs may vary)</span></span></span>
+      </div>
+      <p><strong>What it is.</strong> Continue a phased Wi-Fi upgrade to improve coverage and capacity.</p>
+      <p><strong>Why it matters.</strong> When several events take place at once, volunteers and visitors still need to look up resources and share documents.</p>
+      <div class="gift-box no-break">
+        <h4>What your gift makes possible</h4>
+        <p>More reliable connections for volunteers, tenants and guests on busy days.</p>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="project future" id="p6">
+      <p class="proj-number">Project 6</p>
+      <h3>Building access improvements</h3>
+      <p>The <a href="#pilot">Project 4 pilot</a> will inform this future phase. Its cost is counted under Project 4 only.</p>
+      <div class="status-row">
+        <span><span class="label">Status</span><span class="value status-awaiting"><span class="status-dot" aria-hidden="true"></span>Future project &mdash; not yet funded or scheduled</span></span>
+        <span><span class="label">Estimated cost</span><span class="value">Preliminary: roughly $1,700&ndash;$2,400 <span class="estimate-note">(preliminary estimate, as of November 2026 &mdash; scope and hardware to be confirmed when planned; not included in the Projects 1&ndash;5 total)</span></span></span>
+      </div>
+      <p><strong>What it is.</strong> A future project to make building access easier to manage as volunteer and tenant responsibilities change.</p>
+      <p><strong>Why it matters.</strong> Consistent procedures help the Center serve groups that share the building. The committee will review the scope and costs before any purchase.</p>
+    </article>
+
+    <!-- 7 -->
+    <article class="project future" id="p7">
+      <p class="proj-number">Project 7</p>
+      <h3>Building automation</h3>
+      <div class="status-row">
+        <span><span class="label">Status</span><span class="value status-awaiting"><span class="status-dot" aria-hidden="true"></span>Future project &mdash; not yet funded or scheduled</span></span>
+        <span><span class="label">Estimated cost</span><span class="value">Preliminary: roughly $500&ndash;$700 <span class="estimate-note">(preliminary estimate, as of November 2026 &mdash; scope and hardware to be confirmed when planned; not included in the Projects 1&ndash;5 total)</span></span></span>
+      </div>
+      <p><strong>What it is.</strong> Explore ways to automate routine tasks such as turning off unused lights.</p>
+      <p><strong>Why it matters.</strong> Scheduling these tasks could reduce energy waste and save volunteer time. The committee would review the costs and scope before seeking funding.</p>
+    </article>
+
+  </section>
+
+  <section id="funding">
+    <h2>Funding &amp; how to give</h2>
+    <p><strong>Total needed:</strong> roughly <strong>$9,300&ndash;$11,900</strong> for Projects 1&ndash;5, including the pilot but not optional coverage <span class="cost-cap-note">(estimated, as of December 2026; final costs may vary)</span></p>
+    <p><strong>The total exceeds the initial $10,000 ask; projects proceed in priority order as funds allow.</strong> The low end of the estimate sits below $10,000; if costs land at the high end, the shortfall is roughly $1,900. No project is abandoned &mdash; later projects simply wait for their turn until funding catches up.</p>
+    <p><strong>A note on the future projects.</strong> Projects 6 and 7 (building access and building automation) show preliminary figures for planning only; they are not part of the Projects 1&ndash;5 total or the current ask, and they will come back to the committee for full planning before any fundraising for them begins.</p>
+    <p><strong>Every gift helps, at any size.</strong> Projects move forward in the priority order listed above, as funds come in &mdash; so partial funding isn&rsquo;t a lesser gift; it simply moves the next project closer to done. If a specific project speaks to you, gifts can be designated for it; gifts may also be given toward the overall effort.</p>
+    <p><strong>How to give.</strong> Give through the church&rsquo;s regular giving: write &ldquo;TCC Technology &amp; AV Fund&rdquo; on the memo line of a check made payable to the church, or mark your offering envelope the same way. To designate a gift for a specific project, add the project name (for example, &ldquo;TCC Technology &amp; AV Fund &ndash; Cameras&rdquo;). <em>(Giving wording pending confirmation by the church treasurer.)</em></p>
+    <p><strong>Tax treatment.</strong> Gifts are made to the church, and the church&rsquo;s usual giving statements and receipts apply. Please consult your tax advisor about deductibility. <em>(Pending confirmation by the church treasurer.)</em></p>
+    <p><strong>If we raise more than needed.</strong> Any funds left over after these projects are complete will be set aside for future Trinity Community Center technology and AV projects &mdash; including the future projects listed above &mdash; so nothing given is ever wasted.</p>
+    <p class="faq-note">Beyond direct gifts, a few friends of the Center have floated ideas such as a mid-winter chili cook-off and a silent auction. These are only ideas under consideration &mdash; nothing is planned yet &mdash; but they are ways the whole community could join in.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Questions or to give</h2>
+    <p>Want to talk through a project, ask a question, or find out how to direct a gift? We would love to hear from you.</p>
+    <p>Contact: <strong>Cody Gunst</strong>, Volunteer IT/AV Manager &mdash; <a href="mailto:cody53027@gmail.com">cody53027@gmail.com</a></p>
+  </section>
+
+</div><!-- /wrap -->
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Trinity Community Center serves our congregation and community. This guide distinguishes approved work from future proposals. Last updated December 17, 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
